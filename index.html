@@ -276,7 +276,7 @@ const sceneRows=[
 [[['Map','🚀 → 🪐 → ⭐']],[['First','🚀'],['Then','🪐'],['Next','❔']]],
 [[['Telescope aimed at sky','🔭 ✨']],[['Near','🔭'],['Far away','✨']]],
 [[['Ice in a bowl','🧊','bowl']],[['Water in the bowl','💧','bowl']]],
-[[['Lumi’s basket','🫐 🫐 🫐 🫐 🫐'],['Nova’s basket','🫐 🫐']],[['Lumi','🫐 🫐 🫐 🫐 🫐'],['Nova','🫐 🫐']]],
+[[['Lumi’s basket','5','berry-basket'],['Nova’s basket','2','berry-basket']],[['Lumi','5','berry-basket'],['Nova','2','berry-basket']]],
 [[['Window','🌧️','window']],[['Window','🌧️','window'],['Wet plants','🌧️ 🌿']]],
 [[['Hallway spill','💧','spill']],[['Keep the path clear','💧','spill']]],
 [[['First tap: soft','🥁','quiet'],['Second tap: firm','🥁','loud']],[['First tap','🥁','quiet'],['Second tap','🥁','loud']]],
@@ -313,6 +313,10 @@ function sceneArt(kind, symbols){
  }
  const foot=(n)=>svg('<path d="M0 0H200V115H0Z" fill="#e9caa5"/><ellipse cx="100" cy="87" rx="29" ry="18" fill="#9d704b"/>'+Array.from({length:n},(_,j)=>'<ellipse cx="'+(100+(j-(n-1)/2)*33)+'" cy="45" rx="12" ry="22" fill="#9d704b"/>').join(''));
  if(kind==='three-toe'||kind==='two-toe')return foot(kind==='three-toe'?3:2);
+ if(kind==='berry-basket'){
+   const count=Number(symbols);
+   return svg('<path d="M12 67H188L175 104H25Z" fill="#d6a465" stroke="#a7753e" stroke-width="3"/><path d="M21 83H179M24 94H176" stroke="#b98145" stroke-width="2"/>'+Array.from({length:count},(_,i)=>{let x=100+(i-(count-1)/2)*31;return '<circle cx="'+x+'" cy="49" r="13" fill="#6374c3" stroke="#374c86" stroke-width="2"/><path d="M'+(x-5)+' 35l5 4 5-4" stroke="#35477d" stroke-width="2" fill="none"/>'}).join(''));
+ }
  if(kind==='cushion')return svg('<path d="M55 91 Q45 74 69 65 L92 63 Q104 64 104 77 L104 92 Z" fill="#318be7"/><rect x="24" y="16" width="152" height="68" rx="23" fill="#bc9ad8" stroke="#9070b0" stroke-width="3"/><path d="M40 30Q100 52 160 30" fill="none" stroke="#eadcf7" stroke-width="3"/>');
  if(kind==='triangle-outline')return svg('<path d="M100 12 156 99H44Z" fill="none" stroke="#f8b640" stroke-width="6" stroke-linejoin="round"/>');
  if(kind==='blue-sock'||kind==='socks')return svg((kind==='socks'?['#3989ec','#f2b84e','#bb7ddd']:['#3989ec']).map((c,i)=>Array.from({length:kind==='socks'?2:1},(_,j)=>'<path transform="translate('+(kind==='socks'?10+i*65+j*24:82)+' '+(kind==='socks'?30:10)+') scale('+(kind==='socks'?.55:1.2)+')" d="M0 0H20V45Q20 49 32 52Q42 58 35 69Q31 73 21 70L4 61Q0 58 0 50Z" fill="'+c+'" stroke="#536c91" stroke-width="1.5"/>').join('')).join(''));
